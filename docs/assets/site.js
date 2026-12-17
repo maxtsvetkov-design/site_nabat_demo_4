@@ -41,6 +41,21 @@ const vio = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersec
 }), { rootMargin: '120px' });
 if (!calm) $$('video[data-src]').forEach((v) => vio.observe(v));
 
+/* Reel: clips play in turn, forever, while on screen */
+if (!calm) $$('.reel').forEach((r) => {
+  const clips = [...r.children]; let i = 0, seen = false;
+  const load = (v) => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.clip; } };
+  const play = () => { load(clips[i]); clips[i].play().catch(() => {}); load(clips[(i + 1) % clips.length]); };
+  clips[0].className = 'on';
+  clips.forEach((v) => v.addEventListener('ended', () => {
+    clips.forEach((c) => { c.className = ''; });
+    v.className = 'was'; i = (i + 1) % clips.length;
+    clips[i].currentTime = 0; clips[i].className = 'on';
+    if (seen) play();
+  }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else clips[i].pause(); }, { rootMargin: '120px' }).observe(r);
+});
+
 /* Film dialog */
 $$('[data-vimeo]').forEach((b) => b.addEventListener('click', () => {
   const d = document.createElement('dialog');

@@ -14,4 +14,6 @@ Static site built from the "Website: new brand" Figma section. No dependencies.
 
 Put an MP4 in `docs/assets/video/` under one of these names and run `node build.mjs`. Until a file exists, the page shows the still from the design.
 
-`hero-protect` `hero-restore` `hero-cultivate` `card-sustain` `card-comply` `ether` `manifesto` `film` (About and Careers loop) `action-protect` `action-restore` `action-cultivate` `action-sustain` `action-comply`
+`hero-protect` `hero-restore` `hero-cultivate` `card-sustain` `card-comply` `manifesto` `film` (About and Careers loop) `action-protect` `action-restore` `action-cultivate` `action-sustain` `action-comply`
+
+The three clips in "The intelligence behind NabatOS" are `ai-map`, `ai-idea` and `ai-work`; they play in that order and repeat.
