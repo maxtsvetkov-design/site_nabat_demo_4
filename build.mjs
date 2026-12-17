@@ -41,7 +41,7 @@ const download = `<svg class="dl" width="20" height="20" viewBox="0 0 20 20" fil
 
 const head = (h, right = '') => `<div class="head"><h2>${t(h)}</h2>${right}</div>`;
 const sect = (cls, body, id = '') => `<section class="s ${cls}"${id ? ` id="${id}"` : ''}>${body}</section>`;
-const tile = (id) => `<span class="tile"><img src="${img(`icons/ic_${id}.svg`)}" width="28" height="28" alt=""></span>`;
+const tile = (id) => `<span class="tile ic-${id}">${readFileSync(`${OUT}/assets/img/icons/ic_${id}.svg`, 'utf8').replace(/ id="[^"]*"/g, '').replace('<svg', '<svg aria-hidden="true"').trim()}</span>`;
 const bullets = (a, cls = '') => `<ul class="bul ${cls}">${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const ramp = (cls = '') => `<div class="legend ramp ${cls}"><div><p><span>Lower suitability</span><span>Higher suitability</span></p><img src="${img('icons/ic_distribution.svg')}" alt="" width="248" height="36"><p class="mut"><span>0%</span><span>100%</span></p></div></div>`;
 
@@ -54,7 +54,7 @@ function header(active, path) {
   const item = (p) => `<a role="listitem" href="${R}products/${p.id}/"${here(`products/${p.id}`)}>${tile(p.id)}<span><b>${p.name}</b><small>${p.aud}</small></span></a>`;
   const nav = (label, href, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="bar"><!--pages--><span>Restoration Planner is free on NabatOS. Score every point of your coastline.</span> <a href="${R}products/restoration-planner/">Learn more <span aria-hidden="true">→</span></a></div>
+<div class="top"><div class="bar"><!--pages--><p><span>Restoration Planner is free on NabatOS. Score every point of your coastline.</span> <a href="${R}products/restoration-planner/">Learn more <span aria-hidden="true">→</span></a></p></div>
 <header class="nav">
   <a class="logo" href="${R || './'}" aria-label="Nabat home"><img src="${img('logo.svg')}" width="123" height="32" alt="Nabat"></a>
   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
@@ -70,7 +70,7 @@ function header(active, path) {
     ${nav('Sign in', URL.signin)}
     ${btn('Book a demo', URL.demo)}
   </nav>
-</header>`;
+</header></div>`;
 }
 
 const footer = () => `<footer class="foot">
