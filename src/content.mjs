@@ -104,7 +104,7 @@ export const products = [
     ],
     spans: [3, 3, 3, 3], modulesTitle: 'Every module,<br>one record in NabatOS~',
     storyWidth: 900,
-    story: ['A greener, more liveable city starts with better intelligence.', 'Map urban green assets, assess individual tree condition, quantify heat and greenness indicators and measure progress against city-wide greening targets.',
+    story: ['A greener, more liveable city starts with better intelligence~', 'Map urban green assets, assess individual tree condition, quantify heat and greenness indicators and measure progress against city-wide greening targets.',
       [['City-wide', 'Green space mapping and inventory'], ['Tree-level', 'Health and condition assessment'], ['District-level', 'Health, greenness and liveability indicators']]],
     cta: 'Manage urban nature as critical infrastructure~', btn: 'Book a briefing',
   },
