@@ -207,7 +207,7 @@ ${sect(p.id === 'protect' ? 'pt0' : '', `<h2>Nabat ${p.name} modules<i class="do
 ${sect('mint', `<div class="col32"><h2 class="w820">${t(p.story[0])}</h2><p class="lead" style="max-width:${p.storyWidth || 900}px">${p.story[1]}</p></div><div class="g3 gap12">${p.story[2].map(([b, l]) => `<div class="out"><b>${b}</b><p class="t18">${l}</p></div>`).join('')}</div>`)}
 <section class="s hero action pale"><h2>See Nabat ${p.name} in action<i class="dot">.</i></h2>${frame(video(`action-${p.id}`, `action-${p.id}.webp`, `Nabat ${p.name} in NabatOS`) + (existsSync(`${OUT}/assets/video/action-${p.id}.mp4`) ? '' : '<p class="soon"><span>Video will be here</span></p>'))}</section>
 ${p.id === 'restore' ? restoreGet() : ''}
-${sect('pale', `<h2>${t(p.modulesTitle)}</h2><ol class="mods">${p.modules.map(([h, d], i) => `<li style="--span:${p.spans[i]}"${i < 2 ? ' class="dk"' : ''}><b>0${i + 1}</b><h3 class="t18">${t(h)}</h3><p>${d}</p></li>`).join('')}</ol>${btn(p.btn, URL.demo, 'mid')}`)}
+${sect('pale', `<h2>${t(p.modulesTitle)}</h2><ol class="mods">${p.modules.map(([h, d], i) => `<li style="--span:${p.spans[i]}"><b>0${i + 1}</b><h3 class="t18">${t(h)}</h3><p>${d}</p></li>`).join('')}</ol>${btn(p.btn, URL.demo, 'mid')}`)}
 ${insightsStrip()}
 ${closing(p.cta, btn('Book a demo', URL.demo), link('Contact us', URL.contact))}`);
 }
