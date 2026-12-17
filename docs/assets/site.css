@@ -103,7 +103,7 @@ h1 em,h2 em{color:var(--deep)}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);padding-top:48px;border-top:1px solid #639286}.figs div{padding-right:48px}.figs p{margin-top:12px;color:var(--mute)}.src{font-size:12px;line-height:1.4;color:var(--green)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
 .eyebrow{display:flex;align-items:center;gap:4px;font-weight:600;line-height:1.4;color:var(--deep)}.eyebrow::before{content:"";width:6.5px;height:6.5px;border-radius:50%;background:currentColor}
-.platform{padding-bottom:calc(var(--y) + 37px)}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,248px));gap:32px;align-content:start}.steps li{padding-top:24px;border-top:1px solid var(--line)}.steps small{color:var(--body)}.steps h3{margin:12px 0}.steps p{color:var(--body)}.steps .full{grid-column:1/-1}
+.platform{padding-bottom:calc(var(--y) + 37px)}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,248px));gap:32px;align-content:start}.steps li{padding-top:24px;border-top:1px solid var(--line)}.steps small{color:var(--body)}.steps h3{margin:12px 0}.steps p{color:var(--body)}.steps .full{grid-column:1/-1}.steps .full small{display:block;font-size:32px;line-height:20px;color:var(--ink)}
 .cards{margin-top:-8px}
 .pcard{display:flex;flex-direction:column;min-height:568px;background:#fff;border-radius:4px;overflow:hidden;transition:box-shadow .35s}
 a.pcard:hover{box-shadow:0 24px 48px #1115121a}
