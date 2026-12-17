@@ -36,7 +36,7 @@ export const products = [
     storyWidth: 780,
     story: ['Every habitat on one map, emirate-wide~', 'Combining specialist AI models with environmental science to classify terrestrial and marine habitats and assess ecosystem health at scale.',
       [['16', 'habitat types mapped'], ['54', 'habitat subtypes mapped'], ['Emirate-wide', 'coverage']]],
-    cta: 'Protect nature at the scale of entire nations~', btn: 'Book a briefing',
+    cta: 'Protect nature at the scale of entire nations~', btn: 'Book a demo',
   },
   {
     id: 'restore', name: 'Restore', aud: 'Project developers and investors',
