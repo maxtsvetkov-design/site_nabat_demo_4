@@ -166,7 +166,7 @@ ${sect('pale', `<div class="col24"><h2>Five products<i class="dot">.</i> One pla
   restore: ramp().replace(/<(\/?)(div|p)\b/g, '<$1span'),
   comply: `<span class="legend cls"><span>${[['#2b4fa3', '100', 'Subtidal benthic habitats'], ['#306441', '200', 'Mangroves'], ['#a6c46a', '300', 'Salt marsh'], ['#93b3a9', '400', 'Intertidal flats'], ['#f6f7f1', '500', 'Sabkha']].map(([c, n, l]) => `<i style="--c:${c}"><u>${n}</u>${l}</i>`).join('')}</span></span>`,
 }[p.id] || ''}</span><span class="tx"><span class="nm">${tile(p.id)}<b class="h4">${p.name}</b></span><small>${p.aud}</small><span class="t18">${p.card}</span><span class="link">Learn more <span aria-hidden="true">→</span></span></span></a>`).join('')}
-<div class="pcard allfive">${video('card-platform', 'card-platform.webp', '')}<div><i class="leaf16"></i><h3>All five<br>powered by NabatOS.</h3><p>Choose the products and modules that support your organisation’s needs.</p></div>${btn('Book a demo', URL.demo)}</div></div>`, 'products')}
+<div class="pcard allfive">${existsSync(`${OUT}/assets/video/card-platform.mp4`) ? video('card-platform', 'tex-forest.webp', '') : ''}<div><i class="leaf16"></i><h3>All five<br>powered by NabatOS.</h3><p>Choose the products and modules that support your organisation’s needs.</p></div>${btn('Book a demo', URL.demo)}</div></div>`, 'products')}
 ${sect('', `<h2>The intelligence behind NabatOS<i class="dot">.</i></h2>
 <div class="col24"><div class="ether"><div class="im">${video('ether', 'ether.webp', 'Individual trees detected and outlined by Nabat’s AI models')}</div><div class="col24">
   <h3 class="green32">Advanced geospatial AI, grounded in ecological science.</h3>
