@@ -154,8 +154,9 @@ a.pcard:hover{box-shadow:0 24px 48px #1115121a}
 .action{padding-bottom:calc(var(--y)*1)}
 .mods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.mods li{grid-column:span var(--span);min-height:240px;padding:32px;background:#fff;border-radius:4px}.mods h3{margin:12px 0}.mods p{color:var(--body)}
 .mods .dk{color:#fff;background:linear-gradient(#111512cc,#111512cc),url(img/tex-module.webp) center/cover}.dk b{color:var(--green)}.mods .dk p{color:var(--mint)}
-.mods li{position:relative;isolation:isolate;overflow:hidden}.mods li,.mods :is(b,p){transition:color .35s}.mods li:not(.dk)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#111512cc,#111512cc),url(img/tex-module.webp) center/cover;opacity:0;transition:opacity .35s}
-@media (hover:hover){.mods li:hover{color:#fff}.mods li:hover::before{opacity:1}.mods li:hover b{color:var(--green)}.mods li:hover p{color:var(--mint)}}
+.mods li{position:relative;isolation:isolate;overflow:hidden}.mods li,.mods :is(b,p){transition:color .35s}/* hover is the same for black and white cards: the texture lights up */
+.mods li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#11151280,#11151280),url(img/tex-module.webp) center/cover;opacity:0;scale:1.12;transition:opacity .35s,scale .8s var(--ease)}
+@media (hover:hover){.mods li:hover{color:#fff}.mods li:hover::before{opacity:1;scale:1}.mods li:hover b{color:var(--green)}.mods li:hover p{color:var(--mint)}}
 .closing{padding-block:clamp(64px,6.67vw,96px)}.closing h2{max-width:1184px}.pb161{padding-bottom:clamp(80px,11.2vw,161px)}
 .wyg{gap:48px}.wyg .g2+*{margin-top:-24px}.sand{padding:32px;background:#f5efe4;border:1px solid #ebe3d3}.sand h3{margin:24px 0 16px;font-size:clamp(22px,1.81vw,26px);font-weight:800;line-height:1.08;letter-spacing:-.01em}.wyg>.btn{align-self:flex-start}.sand p{font-size:18px;line-height:1.55}.wyg blockquote{max-width:820px;color:var(--body)}
 
