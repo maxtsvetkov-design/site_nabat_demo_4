@@ -41,13 +41,6 @@ const vio = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersec
 }), { rootMargin: '120px' });
 if (!calm) $$('video[data-src]').forEach((v) => vio.observe(v));
 
-/* Film: the "Watch with sound" label follows the mouse */
-$$('.play').forEach((b) => {
-  const put = (x, y) => { b.style.setProperty('--mx', x); b.style.setProperty('--my', y); };
-  b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); if (e.pointerType === 'mouse') put(`${e.clientX - r.left}px`, `${e.clientY - r.top}px`); });
-  b.addEventListener('pointerleave', () => put('', ''));
-});
-
 /* Film dialog */
 $$('[data-vimeo]').forEach((b) => b.addEventListener('click', () => {
   const d = document.createElement('dialog');

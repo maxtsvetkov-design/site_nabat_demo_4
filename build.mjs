@@ -122,7 +122,7 @@ const insightsStrip = () => sect('mint', `${head('Insights from the field and th
 const frame = (inner, cta = '') => `<div class="frame"><div class="ui">${inner}</div>${cta}</div>`;
 const closing = (h, a, b, cls = 'pale') => sect(`closing ${cls}`, `<h2 class="big">${t(h)}</h2><div class="ctas">${a}${b}</div>`);
 const filmCta = (h, p, b) => `<section class="s film-cta">${video('cta-mangroves', 'cta-mangroves.webp', '').replace('aria-label=""', 'aria-hidden="true"')}<div class="two"><h2 class="big">${t(h)}</h2><div class="col"><p class="lead">${p}</p>${b}</div></div></section>`;
-const play = (still, alt) => `<button class="play" data-vimeo="${URL.film}" aria-label="Watch the Nabat film with sound">${video('film', still, alt)}${existsSync(`${OUT}/assets/video/film.mp4`) ? '<span class="snd" aria-hidden="true">Watch with sound</span>' : `<img class="ico" src="${img('play.svg')}" width="57" height="57" alt="">`}</button>`;
+const play = (still, alt) => `<button class="play" data-vimeo="${URL.film}" aria-label="Watch the Nabat film with sound">${video('film', still, alt)}<img class="ico" src="${img('play.svg')}" width="57" height="57" alt=""></button>`;
 
 /* ---------- home ---------- */
 page('', 'Nabat | The Operating System for Nature', 'AI-powered technology to protect, restore and manage ecosystems at scale. Grounded in science. Proven in the field.', 'home', () => `

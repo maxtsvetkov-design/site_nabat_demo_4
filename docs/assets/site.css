@@ -229,7 +229,6 @@ a.pcard:hover{box-shadow:0 24px 48px #1115121a}
 @keyframes fly{50%{transform:translateY(-5px)}}@keyframes blade{50%{transform:scaleX(-1)}}@keyframes seed{to{transform:translateY(24px)}}@keyframes seed-last{60%,to{transform:translateY(14px);opacity:0}}@keyframes ring{50%{opacity:.35}}@keyframes drive{50%{transform:translate(17px,9.8px)}}
 
 /* film: plays muted in place, opens with sound on click, unmasks as it scrolls in */
-.snd{position:absolute;left:var(--mx,50%);top:var(--my,calc(100% - 44px));translate:-50% -50%;padding:12px 20px;border-radius:99px;background:var(--green);color:var(--ink);font-weight:600;white-space:nowrap;pointer-events:none;transition:left .35s var(--ease),top .35s var(--ease)}
 @keyframes unmask{from{clip-path:inset(14% 16% round 32px)}to{clip-path:inset(0 round 4px)}}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.play{animation:unmask linear both!important;animation-timeline:view()!important;animation-range:entry 0% cover 45%!important}}}
 
