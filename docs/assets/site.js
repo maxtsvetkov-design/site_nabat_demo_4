@@ -87,3 +87,16 @@ if (toc.length) {
   const mark = () => { const y = innerHeight * 0.3; let cur = toc[0]; toc.forEach((a) => { if ($(a.hash).getBoundingClientRect().top < y) cur = a; }); toc.forEach((a) => a.classList.toggle('on', a === cur)); };
   addEventListener('scroll', mark, { passive: true }); mark();
 }
+
+/* App pages list: close on outside click */
+document.addEventListener('click', (e) => { const p = $('.pages'); if (!p.contains(e.target)) p.open = false; });
+
+/* Home: NabatOS, Products and Case studies are sections, so mark the menu item of the one in view */
+const spots = [['#platform', $('.menu>a[href$="#platform"]')], ['#products', ddBtn], ['#case-studies', $('.menu>a[href$="#case-studies"]')]].filter(([id]) => $(id));
+if (spots.length) {
+  const spy = () => spots.forEach(([id, el]) => {
+    const b = $(id).getBoundingClientRect(), y = innerHeight * 0.3, on = b.top <= y && b.bottom > y;
+    if (el === ddBtn) el.classList.toggle('on', on); else if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+  });
+  addEventListener('scroll', spy, { passive: true }); spy();
+}

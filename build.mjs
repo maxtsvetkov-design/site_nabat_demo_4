@@ -29,18 +29,23 @@ const tile = (id) => `<span class="tile"><img src="${img(`icons/ic_${id}.svg`)}"
 const bullets = (a, cls = '') => `<ul class="bul ${cls}">${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const ramp = (cls = '') => `<div class="legend ramp ${cls}"><div><p><span>Lower suitability</span><span>Higher suitability</span></p><img src="${img('icons/ic_distribution.svg')}" alt="" width="248" height="36"><p class="mut"><span>0%</span><span>100%</span></p></div></div>`;
 
-function header(active) {
-  const item = (p) => `<a role="listitem" href="${R}products/${p.id}/">${tile(p.id)}<span><b>${p.name}</b><small>${p.aud}</small></span></a>`;
+// Every page() call is listed here; files are written at the end so each page can link to all of them.
+const pages = [];
+const appPages = (path) => `<details class="pages"><summary>App pages</summary><ul>${pages.map((p) => `<li><a href="${'../'.repeat(path.split('/').filter(Boolean).length) || './'}${p.path && `${p.path}/`}"${p.path === path ? ' aria-current="page"' : ''}>${p.name}</a></li>`).join('')}</ul></details>`;
+
+function header(active, path) {
+  const here = (p) => (p === path ? ' aria-current="page"' : '');
+  const item = (p) => `<a role="listitem" href="${R}products/${p.id}/"${here(`products/${p.id}`)}>${tile(p.id)}<span><b>${p.name}</b><small>${p.aud}</small></span></a>`;
   const nav = (label, href, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="bar"><span>Restoration Planner is free on NabatOS. Score every point of your coastline.</span> <a href="${R}products/restoration-planner/">Learn more →</a></div>
+<div class="bar"><!--pages--><span>Restoration Planner is free on NabatOS. Score every point of your coastline.</span> <a href="${R}products/restoration-planner/">Learn more <span aria-hidden="true">→</span></a></div>
 <header class="nav">
   <a class="logo" href="${R || './'}" aria-label="Nabat home"><img src="${img('logo.svg')}" width="123" height="32" alt="Nabat"></a>
   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   <nav id="menu" class="menu" aria-label="Main">
     ${nav('NabatOS', `${R || './'}#platform`)}
     <div class="dd"><button aria-expanded="false" aria-controls="dd"${active === 'products' ? ' class="on"' : ''}>Products <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <div id="dd" class="panel" role="list">${products.map(item).join('')}<a role="listitem" href="${R}products/restoration-planner/">${tile('restore')}<span><b>Restoration Planner</b><small>Free on NabatOS</small></span></a></div></div>
+      <div id="dd" class="panel" role="list">${products.map(item).join('')}<a role="listitem" href="${R}products/restoration-planner/"${here('products/restoration-planner')}>${tile('restore')}<span><b>Restoration Planner</b><small>Free on NabatOS</small></span></a></div></div>
     ${nav('Services', `${R}services/`, 'services')}
     ${nav('Case studies', `${R || './'}#case-studies`)}
     ${nav('Insights', `${R}insights/`, 'insights')}
@@ -81,7 +86,7 @@ function page(path, title, desc, active, body) {
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${header(active)}
+${header(active, path)}
 <main id="main">
 ${body()}
 </main>
@@ -90,8 +95,7 @@ ${footer()}
 </body>
 </html>
 `;
-  mkdirSync(`${OUT}/${path}`, { recursive: true });
-  writeFileSync(`${OUT}/${path}/index.html`.replace('//', '/'), html);
+  pages.push({ path, html, name: path ? t(title.replace(/ \| .*/, '').replace(/ at Nabat$/, '')) : 'Home' });
 }
 
 /* ---------- shared sections ---------- */
@@ -254,4 +258,8 @@ page('insights', 'Insights | Ecosystem restoration research and field insights',
 for (const [p, h, d] of [['terms', 'NabatOS Platform Terms and Conditions~', 'Terms and Conditions for the NabatOS platform.'], ['privacy', 'NabatOS Privacy Policy~', 'How Nabat uses and protects your personal data.'], ['cookies', 'NabatOS Cookies Policy~', 'How Nabat uses cookies on its website and app.']])
   page(p, `${h.slice(0, -1)} | Nabat`, d, '', () => `<section class="lhero pale"><h1>${t(h)}</h1><p class="lead">Last updated: October 2026</p></section><section class="lbody">${readFileSync(`src/legal/${p}.html`, 'utf8')}</section>`);
 
+for (const { path, html } of pages) {
+  mkdirSync(`${OUT}/${path}`, { recursive: true });
+  writeFileSync(`${OUT}/${path}/index.html`.replace('//', '/'), html.replace('<!--pages-->', () => appPages(path)));
+}
 console.log('built', OUT);
