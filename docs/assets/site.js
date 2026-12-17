@@ -57,17 +57,19 @@ if (grid) {
   const cards = [...grid.children], more = $('#more'), feat = $('.feat'), step = +grid.dataset.first;
   let type = '', shown = step;
   const draw = () => {
-    const hit = cards.filter((c) => !type || c.dataset.type === type);
+    const hit = cards.filter((c) => (type ? c.dataset.type === type : !('featured' in c.dataset)));
     cards.forEach((c) => { c.hidden = true; });
     hit.slice(0, shown).forEach((c) => { c.hidden = false; });
-    feat.hidden = Boolean(type) && feat.dataset.type !== type;
+    feat.hidden = Boolean(type); // the featured block belongs to "All"; under Blog it is a normal card
     more.hidden = hit.length <= shown;
     const n = hit.length + !feat.hidden;
     $('#count').textContent = `${n} item${n === 1 ? '' : 's'}`;
   };
   $$('.filters button').forEach((b) => b.addEventListener('click', () => {
     $$('.filters button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    const y = b.getBoundingClientRect().top;
     type = b.dataset.f; shown = step; draw();
+    scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); // keep the filters under the cursor
   }));
   more.addEventListener('click', () => { const at = shown; shown += step; draw(); cards.filter((c) => !c.hidden)[at]?.focus({ preventScroll: true }); });
   draw();
