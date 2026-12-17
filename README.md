@@ -14,4 +14,4 @@ Static site built from the "Website: new brand" Figma section. No dependencies.
 
 Put an MP4 in `docs/assets/video/` under one of these names and run `node build.mjs`. Until a file exists, the page shows the still from the design.
 
-`hero-protect` `hero-restore` `hero-cultivate` `card-sustain` `card-comply` `card-platform` `ether` `action-protect` `action-restore` `action-cultivate` `action-sustain` `action-comply`
+`hero-protect` `hero-restore` `hero-cultivate` `card-sustain` `card-comply` `card-platform` `ether` `film` (About and Careers loop) `action-protect` `action-restore` `action-cultivate` `action-sustain` `action-comply`

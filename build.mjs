@@ -23,6 +23,22 @@ const video = (name, still, alt, eager = false) =>
     ? `<video muted loop playsinline preload="none" poster="${img(still)}" aria-label="${alt}" data-src="${R}assets/video/${name}.mp4"></video>`
     : pic(still, alt, '', eager);
 
+// Inlines a hardware drawing and groups its paths ([from, to, class]) so CSS can move the parts on hover.
+const drawing = (name, groups) => {
+  let n = -1;
+  return readFileSync(`${OUT}/assets/img/hw-${name}.svg`, 'utf8').replace(/ id="[^"]*"/g, '').replace('<svg', '<svg aria-hidden="true"').replace(/<path[^>]*>/g, (p) => {
+    n++;
+    return groups.filter(([a]) => a === n).map((g) => `<g class="${g[2]}">`).join('') + p + groups.filter(([, b]) => b === n).map(() => '</g>').join('');
+  });
+};
+const blades = (...at) => at.map((n) => [n, n + 1, 'blade']);
+const hw = {
+  arid: [[49, 54, 'fly'], [55, 56, 'seed'], [57, 57, 'seed last'], [59, 60, 'ring'], [61, 117, 'fly'], ...blades(69, 76, 83, 90, 108, 115)],
+  mangrove: [[52, 57, 'fly'], [58, 62, 'beam'], [64, 108, 'fly'], ...blades(74, 81, 99, 106)],
+  agv: [[14, 33, 'track'], [34, 132, 'drive']],
+};
+const download = `<svg class="dl" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><clipPath id="dl"><path d="M0 0h20v14.2H0z"/></clipPath><g clip-path="url(#dl)"><path d="M10 2v11M5.5 8.5 10 13l4.5-4.5M10-14v11M5.5-7.5 10-3l4.5-4.5"/></g><path d="M3 13.5V17h14v-3.5"/></svg>`;
+
 const head = (h, right = '') => `<div class="head"><h2>${t(h)}</h2>${right}</div>`;
 const sect = (cls, body, id = '') => `<section class="s ${cls}"${id ? ` id="${id}"` : ''}>${body}</section>`;
 const tile = (id) => `<span class="tile"><img src="${img(`icons/ic_${id}.svg`)}" width="28" height="28" alt=""></span>`;
@@ -106,7 +122,7 @@ const insightsStrip = () => sect('mint', `${head('Insights from the field and th
 const frame = (inner, cta = '') => `<div class="frame"><div class="ui">${inner}</div>${cta}</div>`;
 const closing = (h, a, b, cls = 'pale') => sect(`closing ${cls}`, `<h2 class="big">${t(h)}</h2><div class="ctas">${a}${b}</div>`);
 const filmCta = (h, p, b) => `<section class="s film-cta">${video('cta-mangroves', 'cta-mangroves.webp', '').replace('aria-label=""', 'aria-hidden="true"')}<div class="two"><h2 class="big">${t(h)}</h2><div class="col"><p class="lead">${p}</p>${b}</div></div></section>`;
-const play = (still, alt) => `<button class="play" data-vimeo="${URL.film}" aria-label="Play the Nabat film">${pic(still, alt)}<img class="ico" src="${img('play.svg')}" width="57" height="57" alt=""></button>`;
+const play = (still, alt) => `<button class="play" data-vimeo="${URL.film}" aria-label="Watch the Nabat film with sound">${video('film', still, alt)}${existsSync(`${OUT}/assets/video/film.mp4`) ? '<span class="snd" aria-hidden="true">Watch with sound</span>' : `<img class="ico" src="${img('play.svg')}" width="57" height="57" alt="">`}</button>`;
 
 /* ---------- home ---------- */
 page('', 'Nabat | The Operating System for Nature', 'AI-powered technology to protect, restore and manage ecosystems at scale. Grounded in science. Proven in the field.', 'home', () => `
@@ -182,14 +198,14 @@ for (const p of products) {
   page(`products/${p.id}`, `Nabat ${p.name} | ${p.h1.replace(/<[^>]+>|~/g, '').trim()}`, p.why, 'products', () => `
 <section class="s hero pale">
   <div class="col32"><h1>${t(p.h1)}</h1><ul class="g3 hb">${p.bullets.map((b) => `<li>${t(b)}</li>`).join('')}</ul></div>
-  ${frame(video(`hero-${p.id}`, `hero-${p.id}.webp`, `Nabat ${p.name} in NabatOS`, true), `<div class="float">${btn('Book a demo', URL.demo)}${link('Product sheet', `mailto:contact@nabat.ai?subject=Nabat%20${p.name}%20product%20sheet`, '↓')}</div>`)}
+  ${frame(video(`hero-${p.id}`, `hero-${p.id}.webp`, `Nabat ${p.name} in NabatOS`, true), `<div class="float">${btn('Book a demo', URL.demo)}${link('Product sheet', `mailto:contact@nabat.ai?subject=Nabat%20${p.name}%20product%20sheet`, download)}</div>`)}
 </section>
 ${sect('mint', `<div class="col32"><h2>Why Nabat ${p.name}<i class="dot">.</i></h2><p class="lead w820">${p.why}</p></div>
 <div class="g3 gap12">${p.personas.map(([h, c, w]) => `<article class="why"><div><h3 class="t18">${h}</h3><hr><h4>CHALLENGE</h4><p>${c}</p></div><div class="with"><h4>WITH ${p.name.toUpperCase()}</h4><p>${w}</p></div></article>`).join('')}</div>`)}
 ${p.id === 'protect' ? protectProblem() : ''}
 ${sect(p.id === 'protect' ? 'pt0' : '', `<h2>Nabat ${p.name} modules<i class="dot">.</i></h2><ul class="chips">${p.modules.map(([n, , alt]) => iconChip(alt || n, 'mod')).join('')}</ul>`)}
 ${sect('mint', `<div class="col32"><h2 class="w820">${t(p.story[0])}</h2><p class="lead" style="max-width:${p.storyWidth || 900}px">${p.story[1]}</p></div><div class="g3 gap12">${p.story[2].map(([b, l]) => `<div class="out"><b>${b}</b><p class="t18">${l}</p></div>`).join('')}</div>`)}
-<section class="s hero action pale"><h2>See Nabat ${p.name} in action<i class="dot">.</i></h2>${frame(video(`action-${p.id}`, `action-${p.id}.webp`, `Nabat ${p.name} in NabatOS`))}</section>
+<section class="s hero action pale"><h2>See Nabat ${p.name} in action<i class="dot">.</i></h2>${frame(video(`action-${p.id}`, `action-${p.id}.webp`, `Nabat ${p.name} in NabatOS`) + (existsSync(`${OUT}/assets/video/action-${p.id}.mp4`) ? '' : '<p class="soon"><span>Video will be here</span></p>'))}</section>
 ${p.id === 'restore' ? restoreGet() : ''}
 ${sect('pale', `<h2>${t(p.modulesTitle)}</h2><ol class="mods">${p.modules.map(([h, d], i) => `<li style="--span:${p.spans[i]}"${i < 2 ? ' class="dk"' : ''}><b>0${i + 1}</b><h3 class="t18">${t(h)}</h3><p>${d}</p></li>`).join('')}</ol>${btn(p.btn, URL.demo, 'mid')}`)}
 ${insightsStrip()}
@@ -219,7 +235,7 @@ ${sect('pale', `<div class="two"><h2>Restoration at industrial scale<i class="do
 <div class="diag" tabindex="0" role="region" aria-label="Programme stages and who leads them"><table><thead><tr><td><span class="k">Stage</span><span class="k o">Output</span></td>${stages.map(([s, o], i) => `<th scope="col"><small>0${i + 1}</small>${s}<span>${o}</span></th>`).join('')}</tr></thead><tbody><tr class="loop"><td><span class="k">Capability</span></td><td colspan="5"><img class="lp" src="${img('icons/loop.svg')}" alt=""><img class="lh" src="${img('icons/loop-head.svg')}" alt=""><span>Field data refines the plan</span></td></tr>
 ${caps.map(([n, d, c, l]) => `<tr style="--c:${c}"><th scope="row"><b>${n}</b>${d}</th>${[...l].map((x) => `<td class="${x === '1' ? 'on' : ''}">${x === '1' ? 'Leads' : 'Supports'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)}
 ${sect('', `<div class="two"><h2>Precision engineering meets ecological science<i class="dot">.</i></h2><p class="lead">Our proprietary seeding hardware is purpose-built for coastal and dryland environments, bringing precision, speed and ecological intelligence to restoration in the field.</p></div>
-<div class="g3">${[['arid', 'Mangrove drone seeding mechanism'], ['mangrove', 'Arid drone seeding mechanism'], ['agv', 'Ground robot (AGV) for arid seeding']].map(([f, h]) => `<article class="hw"><div class="${f}">${pic(`hw-${f}.svg`, '')}</div><h3>${h}</h3></article>`).join('')}</div>`)}
+<div class="g3">${[['arid', 'Mangrove drone seeding mechanism'], ['mangrove', 'Arid drone seeding mechanism'], ['agv', 'Ground robot (AGV) for arid seeding']].map(([f, h]) => `<article class="hw"><div class="${f}">${drawing(f, hw[f])}</div><h3>${h}</h3></article>`).join('')}</div>`)}
 ${sect('dark use', `<div class="col24"><p class="kick">USE CASE</p><h2>Scale isn’t an ambition<i class="dot">.</i><br>It’s a capability<i class="dot">.</i></h2><div class="lead w956"><p><strong>Technology-led mangrove restoration and monitoring.</strong></p><p>Combining ecological science, AI and autonomous drones to identify suitable restoration sites, deliver precision seeding and monitor mangrove establishment and survival over time.</p></div></div>
 <div class="wide">${video('services-drone', 'services-drone.webp', 'Drone dispersing mangrove seeds over a coastal site')}</div><div class="g3 nums"><div><b>10M+</b><p>mangrove seeds dispersed by drone</p></div><div><b>45%</b><p>establishment rate</p></div><div><b>90%+</b><p>AI monitoring accuracy</p></div></div>`)}
 <section class="s mint ready"><div><h2 class="big">Ready to design your program?</h2>${btn('Book a demo', URL.demo)}</div><div class="nmark" aria-hidden="true"><i></i><img src="${img('n-mark.svg')}" alt=""></div></section>`);
