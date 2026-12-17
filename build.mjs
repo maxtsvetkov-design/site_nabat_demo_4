@@ -170,7 +170,7 @@ ${sect('pale', `<div class="col24"><h2>Five products<i class="dot">.</i> One pla
 ${sect('', `<h2>The intelligence behind NabatOS<i class="dot">.</i></h2>
 <div class="col24"><div class="ether"><div class="im">${video('ether', 'ether.webp', 'Individual trees detected and outlined by Nabat’s AI models')}</div><div class="col24">
   <h3 class="green32">Advanced geospatial AI, grounded in ecological science.</h3>
-  <p class="lead">Built on Ether, our geospatial foundation model, specialist AI models validated against field data and Alma, our AI agent. NabatOS brings geospatial intelligence and environmental science together in one platform.</p>
+  <p class="lead">Built on Alma, our AI agent, and specialist AI models validated against field data. NabatOS brings geospatial intelligence and environmental science together in one platform.</p>
   <dl class="facts"><div><dt>Millions of hectares</dt><dd>scalable coverage</dd></div><div><dt>Petabytes</dt><dd>of training data</dd></div><div><dt>Millimetre-level</dt><dd>data resolution</dd></div><div><dt>Field-validated</dt><dd>by in-house ecologists</dd></div></dl>
 </div></div>
 <div class="caps"><p>AI model capabilities</p>${bullets(['Site suitability scoring', 'Image and video segmentation', 'Biomass estimation', 'Habitat health assessment', 'Seed and sapling detection', 'Land cover classification', 'Habitat classification', 'Land erosion detection', 'Canopy height estimation', 'Change detection', 'Flora and fauna identification', 'Carbon sequestration estimation'])}</div></div>`)}
