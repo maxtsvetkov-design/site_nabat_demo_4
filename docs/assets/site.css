@@ -99,7 +99,7 @@ h1 em,h2 em{color:var(--deep)}
 .stats{padding-top:0}.stats .g4{gap:32px 0;grid-template-columns:272fr 304fr 304fr 304fr}.stats .g4>div{padding:0 24px 0 32px;border-left:1px solid var(--line)}.stats .g4>div:first-child{padding-left:0;border:0}
 .stats b,.figs b,.out b,.mods b,.st b,.row b{display:block;font:800 36px/1 Archivo,sans-serif;font-stretch:100%}.stats p{margin-top:12px}
 .manifesto{background:linear-gradient(#08171078,#08171078),url(img/tex-manifesto.webp) center/cover #081710}
-.manifesto h2 em{color:var(--green)}.manifesto>.big{max-width:982px}.manifesto:not(.filmrow){gap:48px}.manifesto:not(.filmrow)>.lead{max-width:790px}
+.manifesto h2 em{color:var(--green)}.manifesto:not(.filmrow){gap:48px}.mrow{display:grid;grid-template-columns:553fr 580fr;gap:48px;align-items:start}.mrow>div{display:grid;gap:48px}.mrow img{width:100%;height:auto;aspect-ratio:580/396;object-fit:cover}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);padding-top:48px;border-top:1px solid #639286}.figs div{padding-right:48px}.figs p{margin-top:12px;color:var(--mute)}.src{font-size:12px;line-height:1.4;color:var(--green)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
 .eyebrow{display:flex;align-items:center;gap:4px;font-weight:600;line-height:1.4;color:var(--deep)}.eyebrow::before{content:"";width:6.5px;height:6.5px;border-radius:50%;background:currentColor}
@@ -256,7 +256,7 @@ dialog{width:min(1184px,92vw);max-width:none;padding:0;border:0;background:#000;
 @media (max-width:1000px){
   .bar{flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:12px;padding:8px 12px;font-size:12px;line-height:1.35;text-align:left}.bar p{display:block}.bar p>a{white-space:nowrap}.bar>.pages{position:relative;left:auto;top:auto;flex:none;font-size:12px}.pages summary{padding:2px 5px}
   .g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .g4>div:nth-child(3){padding-left:0;border:0}
-  .split,.ether,.svc-row,.svc-row.pg,.two,.org .two,.planner,.careers,.filmrow,.feat,.faq,.news{grid-template-columns:minmax(0,1fr)}.split,.ether,.svc-row,.org .two{gap:40px}
+  .split,.ether,.svc-row,.svc-row.pg,.two,.org .two,.planner,.careers,.filmrow,.feat,.faq,.news,.mrow{grid-template-columns:minmax(0,1fr)}.split,.ether,.svc-row,.org .two{gap:40px}
   .pg .ph{aspect-ratio:1}.mask{max-width:457px;width:100%;margin-inline:auto}.mask .ramp{left:-12px}.feat .im{aspect-ratio:664/400;min-height:0}.filmrow{padding-block:var(--y)}
   .steps{grid-template-columns:1fr 1fr}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.legal span{flex-basis:100%}
   .mods li{grid-column:span 6}.mods li:last-child:nth-child(odd){grid-column:span 12}.caps .bul{grid-template-columns:1fr 1fr}.end{flex-direction:column;align-items:flex-start}
@@ -266,7 +266,7 @@ dialog{width:min(1184px,92vw);max-width:none;padding:0;border:0;background:#000;
 @media (max-width:640px){
   .g2,.g3,.g5,.nums,.figs,.steps,.panel,.dd.open .panel{grid-template-columns:minmax(0,1fr)}.rules,.g4:not(.stats .g4):not(.team){grid-template-columns:minmax(0,1fr)}
   .stats .g4{gap:32px 20px}.stats .g4>div{padding:0;border:0}.stats b{font-size:32px}.team{gap:28px 12px}.team b{font-size:16px;margin-top:12px}
-  .figs{gap:32px;padding-top:32px}.figs div{padding:0}.pcard{min-height:0}.allfive{min-height:420px}.ins,.grid .ins{min-height:0}.ins>small{padding-top:24px}.ins .im{aspect-ratio:378/200}
+  .mrow>div{gap:24px}.figs{gap:32px;padding-top:32px}.figs div{padding:0}.pcard{min-height:0}.allfive{min-height:420px}.ins,.grid .ins{min-height:0}.ins>small{padding-top:24px}.ins .im{aspect-ratio:378/200}
   .mods li,.mods li:last-child:nth-child(odd){grid-column:span 12;min-height:0;padding:24px}.hb{gap:12px}
   .hero-home .frame{margin-top:44px}.ui{box-shadow:0 0 0 5px #fff,0 16px 40px 5px #11151226;aspect-ratio:4/3}.float{position:static;transform:none;width:100%;margin-top:24px;justify-content:space-between;gap:16px}.float .btn{min-width:0;flex:1}
   .facts{grid-template-columns:1fr 1fr;gap:20px}.facts dt{font-size:18px}.caps .bul{gap:12px}.svc li{grid-template-columns:44px 1fr}.chips{gap:8px}.chips li{padding:14px 20px 14px 16px;gap:10px;font-size:18px}.chips img{width:22px;height:22px}

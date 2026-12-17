@@ -139,8 +139,8 @@ page('', 'Nabat | The Operating System for Nature', 'AI-powered technology to pr
   <div><b>95%+</b><p><strong>canopy height accuracy</strong><br>in a large-scale forest survey</p></div>
   <div><b>90%+</b><p><strong>AI monitoring accuracy</strong> in a government mangrove programme</p></div>
 </div></section>
-${sect('dark manifesto', `<h2 class="big">The greatest build of this century <em>will be nature</em>,<br class="d"> not data centres<i class="dot">.</i></h2>
-<p class="lead">Nature is critical infrastructure. It needs to be understood, protected, restored and managed with the same precision, investment and accountability as the infrastructure we build.</p>
+${sect('dark manifesto', `<div class="mrow"><div><h2>The greatest build<br>of this century<br><em>will be nature</em>,<br>not data centres<i class="dot">.</i></h2>
+<p class="lead">Nature is critical infrastructure. It needs to be understood, protected, restored and managed with the same precision, investment and accountability as the infrastructure we build.</p></div>${pic('manifesto.webp', 'Two Nabat field team members loading mangrove seeds into a seeding drone')}</div>
 <div class="figs">
   <div><b>$30:$1</b><p>Finance that harms nature, against finance for nature-based solutions</p></div>
   <div><b>7M ha</b><p>of mangroves at risk of collapse by 2050, half of all mangroves</p></div>
