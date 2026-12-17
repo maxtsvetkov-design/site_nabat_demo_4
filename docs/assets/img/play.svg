@@ -1,0 +1,13 @@
+<svg width="57" height="57" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="play">
+<rect width="57" height="57" rx="2" fill="#111512"/>
+<g id="icon/play">
+<use xlink:href="#stroke0_0_424" fill="#111512"/>
+<use xlink:href="#stroke0_0_424" fill="#63D487"/>
+<path d="M19 15L43 29L19 43V15Z" stroke="#CEF657"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_424" d="M19 15L43 29L19 43V15Z"/>
+</defs>
+</svg>
