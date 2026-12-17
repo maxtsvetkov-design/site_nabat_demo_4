@@ -181,7 +181,7 @@ ${sect('pale', `<h2>Proven in the field<i class="dot">.</i></h2>
 <div class="story"><div><h4>The challenge</h4><p>${c.challenge}</p></div><div><h4>Our approach</h4><p>${c.approach}</p></div></div>
 <div class="res"><h4>Results</h4>${c.results.map((r) => `<div class="row">${r.map(([b, l]) => `<div><b>${b}</b><span>${l}</span></div>`).join('')}</div>`).join('')}</div></article>`).join('')}</div>`, 'case-studies')}
 ${insightsStrip()}
-<section class="s partners"><h2>Our partners</h2><div class="mq"><div>${[0, 1].map((k) => [['ead.webp', 'Environment Agency – Abu Dhabi'], ['tii.webp', 'Technology Innovation Institute'], ['ntc.svg', 'Nature Tech Collective'], ['aspire.webp', 'ASPIRE'], ['atrc.webp', 'Advanced Technology Research Council'], ['uplink.svg', 'UpLink'], ['ventureone.webp', 'VentureOne']].map(([f, a]) => `<img src="${img('partners/' + f)}" alt="${k ? '' : a}" height="98">`).join('')).join('')}</div></div></section>
+<section class="s partners"><h2>Our partners<i class="dot">.</i></h2><div class="mq"><div>${[0, 1].map((k) => [['ead.webp', 'Environment Agency – Abu Dhabi'], ['tii.webp', 'Technology Innovation Institute'], ['ntc.svg', 'Nature Tech Collective'], ['aspire.webp', 'ASPIRE'], ['atrc.webp', 'Advanced Technology Research Council'], ['uplink.svg', 'UpLink'], ['ventureone.webp', 'VentureOne']].map(([f, a]) => `<img src="${img('partners/' + f)}" alt="${k ? '' : a}" height="98">`).join('')).join('')}</div></div></section>
 <section class="s end"><h2 class="big">Let’s put nature intelligence to work<i class="dot">.</i></h2><div class="ctas">${btn('Book a demo', URL.demo)}${link('Start planning for free', URL.signup)}</div></section>`);
 
 /* ---------- products ---------- */
