@@ -90,6 +90,7 @@ function page(path, title, desc, active, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="dEjB2RwdYyT4ogEsV7fcAUJSkbgTaMMJR7OYh1rT-yI">
 <title>${t(title)}</title>
 <meta name="description" content="${desc}">
 <meta property="og:title" content="${t(title)}">
